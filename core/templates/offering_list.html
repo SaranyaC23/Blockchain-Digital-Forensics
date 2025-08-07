@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+
+<section class="section text-center">
+  <h2 class="section-title">Our Offerings</h2>
+  <div class="button-container">
+    {% for offering in offerings %}
+      <a href="{{ offering.get_absolute_url }}" class="offering-btn">
+        <span class="abbr">{{ offering.abbreviation }}</span>
+        <span class="name">{{ offering.name }}</span>
+      </a>
+    {% endfor %}
+  </div>
+
+  <div class="mt-4">
+    <a href="{% url 'offering_create' %}" class="btn btn-primary">+ Add New Offering</a>
+  </div>
+</section>
+{% endblock %}

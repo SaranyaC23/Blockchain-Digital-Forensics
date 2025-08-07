@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="connect-section text-center my-5">
+  <h2>Connect With Us</h2>
+  <p class="lead">We'd love to hear from you. Reach out through any of the channels below.</p>
+
+  <div class="connect-icons mt-4">
+    <a href="mailto:info@bizinsight.com" class="connect-link">
+      <i class="fas fa-envelope fa-2x"></i>
+      <p>Email</p>
+    </a>
+    <a href="https://www.linkedin.com/company/bizinsight" target="_blank" class="connect-link">
+      <i class="fab fa-linkedin fa-2x"></i>
+      <p>LinkedIn</p>
+    </a>
+    <a href="https://www.twitter.com/bizinsight" target="_blank" class="connect-link">
+      <i class="fab fa-twitter fa-2x"></i>
+      <p>Twitter</p>
+    </a>
+    <a href="https://wa.me/919999999999" target="_blank" class="connect-link">
+      <i class="fab fa-whatsapp fa-2x"></i>
+      <p>WhatsApp</p>
+    </a>
+  </div>
+
+  <div class="contact-form mt-5">
+    <h3>Or Send Us a Message</h3>
+    <form method="POST">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn btn-primary mt-2">Send</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

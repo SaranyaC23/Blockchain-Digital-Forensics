@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section id="offerings" class="section">
+  <h2 class="section-title">Our Offerings</h2>
+  <div class="offering-grid">
+    {% for offer in offerings %}
+      <div class="offer-card">
+        <p>{{ offer.name }}</p>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

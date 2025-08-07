@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="section text-center">
+  <h2>{{ offering.abbreviation }} - {{ offering.name }}</h2>
+  <p class="mt-3">{{ offering.description }}</p>
+  <div class="mt-4">
+    <a href="{% url 'offering_update' offering.pk %}" class="btn btn-warning">Edit</a>
+    <a href="{% url 'offering_delete' offering.pk %}" class="btn btn-danger">Delete</a>
+    <a href="{% url 'offering_list' %}" class="btn btn-secondary">Back</a>
+  </div>
+</section>
+{% endblock %}

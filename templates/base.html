@@ -1,0 +1,40 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    {% include 'nav.html' %}
+
+    {% if messages %}
+        <ul class="messages">
+        {% for msg in messages %}
+            <li class="msg {{ msg.tags }}">{{ msg }}</li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+
+
+    <center>
+        {% block content %}
+
+        {% endblock %}
+    </center>
+</body>
+
+<footer>
+  <p>
+    <a href="#">Terms of Use</a> |
+    <a href="#">Privacy Policy</a> |
+    <a href="#">Cookie Preferences</a> |
+    <a href="#">Accessibility Statement</a>
+  </p>
+  <p>&copy; 2025 B2B Solutions. All rights reserved.</p>
+  
+</footer>
+</html>

@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section id="pricing" class="section">
+  <h2 class="section-title">Pricing</h2>
+  <div class="pricing-grid">
+    {% for plan in pricing_plans %}
+      <div class="pricing-card">
+        <h5>{{ plan.name }}</h5>
+        <ul>
+          {% for feature in plan.features.all %}
+            <li>{{ feature.description }}</li>
+          {% endfor %}
+        </ul>
+        <a href="{% url 'connect' %}" class="btn-blue">Get Started</a>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

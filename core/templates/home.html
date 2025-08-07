@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero" id="hero">
+  <h1>B2B Commerce Simplified</h1>
+  <p>Your Trusted Data & Insights Partner</p>
+
+  <form class="search-bar" method="GET" action="{% url 'resources' %}">
+    <input type="text" name="q" placeholder="Search Product, Category, Brand" required>
+  </form>
+
+  <div class="buttons">
+    <a href="{% url 'connect' %}" class="btn btn-primary">Get Started</a>
+    <a href="{% url 'pricing' %}" class="btn btn-outline">See Plans</a>
+  </div>
+</section>
+{% endblock %}
